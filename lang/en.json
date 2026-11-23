@@ -457,7 +457,8 @@
         "アナログ": "Analog",
         "デジタル": "Digital",
         "アナログの初期設定に戻す": "Reset analog settings",
-        "デジタルの初期設定に戻す": "Reset digital settings"
+        "デジタルの初期設定に戻す": "Reset digital settings",
+        "大きさ": "Size"
       }
     },
     "tally-counter": {

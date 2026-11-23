@@ -75,6 +75,7 @@
         </div>
         <div class="warn" id="warn" data-mode-view="digital" hidden></div>
       </div>
+      <div class="zoom-badge" id="zoomBadge" aria-hidden="true" hidden></div>
     </main>
     <div class="sheet" id="settings" hidden>
       <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -88,6 +89,19 @@
             <div class="seg" id="modeSeg" role="group" aria-label="表示">
               <button type="button" class="seg-btn" data-mode="analog">アナログ</button>
               <button type="button" class="seg-btn" data-mode="digital">デジタル</button>
+            </div>
+          </div>
+          <div class="opt">
+            <label for="zoomRange">大きさ</label>
+            <div class="size-row">
+              <input
+                type="range"
+                id="zoomRange"
+                min="50"
+                max="300"
+                step="5"
+                data-log="大きさ"
+              /><span id="zoomVal"></span>
             </div>
           </div>
         </div>
@@ -194,6 +208,7 @@
     </script>
     <script src="./analog-clock-core.js"></script>
     <script src="./digital-clock-core.js"></script>
+    <script src="./clock-core.js"></script>
     <script src="./clock.js"></script>
     <script src="./analog-clock.js"></script>
     <script src="./digital-clock.js"></script>
