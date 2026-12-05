@@ -10,3 +10,69 @@
 }
 /* Beer の中では、すべての要素の見た目が一度ブラウザの初期値に戻される(all: revert)。SVG の形(r・d など)の属性も
    消えるので、SVG の図(時間の輪など)は data-beer の外に置き、ボタンの絵は CSS の mask で描く */
+/* 押した時は、サイト共通の波紋(common/press.js)だけにする(2026-12-06)。Beer の押した時の動き
+   (真ん中から広がる wave と、押している間に角を 0.5rem まで四角くする形の変化)は止める */
+.beer :is(.wave, .chip, .button, button)::after {
+  display: none !important;
+}
+/* 押している間も、押す前と同じ形のまま(Beer の形のクラス left-round などの値を、押している間にも書き直す) */
+.beer
+  :is(.button, button):not(
+    .chip,
+    .square,
+    .no-round,
+    .left-round,
+    .right-round,
+    .top-round,
+    .bottom-round
+  ):active {
+  border-radius: var(--_round) !important;
+}
+/* ボタンのまとまり(nav.group)の中の、形のクラスが無いボタンは、押す前も押している間も内側の小さな丸み(0.5rem) */
+.beer
+  nav.group
+  > :is(.button, button):not(
+    .chip,
+    .square,
+    .no-round,
+    .left-round,
+    .right-round,
+    .top-round,
+    .bottom-round
+  ),
+.beer
+  nav.group
+  > :is(.button, button):not(
+    .chip,
+    .square,
+    .no-round,
+    .left-round,
+    .right-round,
+    .top-round,
+    .bottom-round
+  ):active {
+  border-radius: 0.5rem !important;
+}
+.beer
+  :is(.button, button):is(.square, .left-round, .right-round, .top-round, .bottom-round):active {
+  border-radius: 0.5rem !important;
+}
+.beer :is(.button, button).no-round:active {
+  border-radius: 0 !important;
+}
+.beer :is(.button, button).left-round:active {
+  border-start-start-radius: var(--_round) !important;
+  border-end-start-radius: var(--_round) !important;
+}
+.beer :is(.button, button).right-round:active {
+  border-start-end-radius: var(--_round) !important;
+  border-end-end-radius: var(--_round) !important;
+}
+.beer :is(.button, button).top-round:active {
+  border-start-start-radius: var(--_round) !important;
+  border-start-end-radius: var(--_round) !important;
+}
+.beer :is(.button, button).bottom-round:active {
+  border-end-end-radius: var(--_round) !important;
+  border-end-start-radius: var(--_round) !important;
+}

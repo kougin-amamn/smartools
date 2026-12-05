@@ -70,6 +70,9 @@ body.ringing {
 }
 /* Beer CSS の部品で表示する時(common/beer.js が data-beer の所に .beer を付ける。2026-12-06 の試し)。
    時間の輪は Beer CSS の外に置く(Beer の中では SVG の形の属性が消されるため) */
+.adjust-wrap {
+  width: 100%;
+}
 .beer .adjust-row {
   display: flex;
   width: 100%;
@@ -123,7 +126,7 @@ body.ringing {
 }
 
 /* Beer CSS を使わない時(読み込めない・CSS の入れ子に対応しない古いブラウザ)の見た目。前のまま */
-.adjust-row:not(.beer) {
+.adjust-wrap:not(.beer) .adjust-row {
   display: flex;
   gap: 2px;
   width: 100%;
@@ -131,7 +134,7 @@ body.ringing {
 /* ボタンのまとまり(M3 Expressive の connected button group): つながった4つのボタン。外側の角はまる(高さの半分の 24px。
    999px にすると、同じ辺の小さな角まで縮められて四角になるため)、内側は小さく丸める。
    押したボタンは少し広がって角がまるくなり(四角くはしない)、隣が縮む(ばねの動き)。どれを押したか手応えで分かるように */
-.adjust-row:not(.beer) button {
+.adjust-wrap:not(.beer) .adjust-row button {
   flex: 1 1 0;
   min-width: 0;
   min-height: 48px;
@@ -149,17 +152,17 @@ body.ringing {
     border-radius var(--motion-spatial-fast),
     box-shadow var(--motion-effects-fast);
 }
-.adjust-row:not(.beer) button:first-child {
+.adjust-wrap:not(.beer) .adjust-row button:first-child {
   border-radius: 24px var(--shape-small) var(--shape-small) 24px;
 }
-.adjust-row:not(.beer) button:last-child {
+.adjust-wrap:not(.beer) .adjust-row button:last-child {
   border-radius: var(--shape-small) 24px 24px var(--shape-small);
 }
-.adjust-row:not(.beer) button:active:not(:disabled) {
+.adjust-wrap:not(.beer) .adjust-row button:active:not(:disabled) {
   flex-grow: 1.45;
   border-radius: var(--shape-extra-large);
 }
-.adjust-row:not(.beer) button:disabled {
+.adjust-wrap:not(.beer) .adjust-row button:disabled {
   opacity: 0.4;
   cursor: default;
 }
@@ -176,7 +179,7 @@ body.ringing {
     opacity var(--motion-effects-fast);
 }
 .controls:not(.beer) .icon-btn:focus-visible,
-.adjust-row:not(.beer) button:focus-visible {
+.adjust-wrap:not(.beer) .adjust-row button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }

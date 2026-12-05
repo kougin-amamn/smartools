@@ -70,17 +70,19 @@
           </div>
         </div>
 
-        <nav
-          class="adjust-row group connected no-margin"
-          id="adjustRow"
-          role="group"
-          aria-label="時間の調整"
-        >
-          <button class="fill large left-round" data-adjust="-60">−1分</button>
-          <button class="fill large no-round" data-adjust="-10">−10秒</button>
-          <button class="fill large no-round" data-adjust="10">+10秒</button>
-          <button class="fill large right-round" data-adjust="60">+1分</button>
-        </nav>
+        <div class="adjust-wrap" data-beer>
+          <nav
+            class="adjust-row group connected no-margin"
+            id="adjustRow"
+            role="group"
+            aria-label="時間の調整"
+          >
+            <button class="fill large left-round" data-adjust="-60">−1分</button>
+            <button class="fill large" data-adjust="-10">−10秒</button>
+            <button class="fill large" data-adjust="10">+10秒</button>
+            <button class="fill large right-round" data-adjust="60">+1分</button>
+          </nav>
+        </div>
 
         <div class="controls no-margin" data-beer>
           <button class="icon-btn secondary circle extra fill" id="resetBtn" aria-label="リセット">

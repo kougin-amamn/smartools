@@ -14,10 +14,11 @@ const { launch, report, splitErrors } = require('../lib/harness');
         stubs,
       });
       await page.waitForTimeout(300);
-      const marked = await page.$$eval('[data-beer]', (els) =>
-        els.map((e) => e.classList.contains('beer')),
+      /* 時間の調整とボタンの列の両方に付く */
+      const marked = await page.$$eval('.adjust-wrap, .controls', (els) =>
+        els.map((e) => e.hasAttribute('data-beer') && e.classList.contains('beer')),
       );
-      if (!marked.length || marked.some((m) => m !== expected))
+      if (marked.length !== 2 || marked.some((m) => m !== expected))
         problems.push(`${name}: .beer の付き方が違う(${marked.join(',')})`);
       const said = logs.some((l) =>
         (expected ? /Beer CSS を使って表示しました/ : /Beer CSS を使わずに表示しました/).test(l),
