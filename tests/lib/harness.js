@@ -93,7 +93,7 @@ async function launch(args) {
         /* ES モジュールの import は CORS で読むため、許可の見出しを付ける */
         if (key)
           r.fulfill({
-            contentType: 'text/javascript',
+            contentType: /\.css(\?|$)/.test(r.request().url()) ? 'text/css' : 'text/javascript',
             headers: { 'Access-Control-Allow-Origin': '*' },
             body: stub(stubs[key]),
           });

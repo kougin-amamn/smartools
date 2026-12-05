@@ -1,0 +1,7 @@
+/* Beer CSS(scoped 版)の代わり。common/beer.js が「読み込めた」と分かる変数と、.beer が付いたと分かる印だけを持つ */
+:root {
+  --font-icon: 'Material Symbols Outlined';
+}
+.beer button {
+  outline-color: rgb(1, 2, 3);
+}

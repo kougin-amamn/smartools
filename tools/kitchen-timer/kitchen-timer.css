@@ -68,7 +68,62 @@ body.ringing {
   font-size: var(--type-body-medium);
   color: var(--on-surface-variant);
 }
-.adjust-row {
+/* Beer CSS の部品で表示する時(common/beer.js が data-beer の所に .beer を付ける。2026-12-06 の試し)。
+   時間の輪は Beer CSS の外に置く(Beer の中では SVG の形の属性が消されるため) */
+.beer .adjust-row {
+  display: flex;
+  width: 100%;
+}
+.beer .adjust-row button {
+  flex: 1 1 0;
+  min-width: 0;
+  --_padding: 0.25rem;
+  font-size: var(--type-title-small);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+/* 主なボタンは大きく(96px。Beer の extra は 56px なので、大きさの変数を上書きする) */
+.beer #startPauseBtn {
+  --_size: 6rem;
+}
+/* 絵: SVG を CSS の mask で描き、ボタンの文字色で塗る(Beer CSS の中では SVG の形の属性が消されるため。
+   Material Symbols の文字は 460KB あるので使わない) */
+.icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  min-width: 0;
+  min-height: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.icon-btn.primary .icon {
+  width: 34px;
+  height: 34px;
+}
+#playIcon {
+  margin-left: 3px;
+}
+.icon-reset {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'/%3E%3C/svg%3E");
+}
+.icon-play {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E");
+}
+.icon-pause {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Crect x='6' y='5' width='4' height='14' rx='1'/%3E%3Crect x='14' y='5' width='4' height='14' rx='1'/%3E%3C/svg%3E");
+}
+.icon-stop {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3C/svg%3E");
+}
+
+/* Beer CSS を使わない時(読み込めない・CSS の入れ子に対応しない古いブラウザ)の見た目。前のまま */
+.adjust-row:not(.beer) {
   display: flex;
   gap: 2px;
   width: 100%;
@@ -76,7 +131,7 @@ body.ringing {
 /* ボタンのまとまり(M3 Expressive の connected button group): つながった4つのボタン。外側の角はまる(高さの半分の 24px。
    999px にすると、同じ辺の小さな角まで縮められて四角になるため)、内側は小さく丸める。
    押したボタンは少し広がって角がまるくなり(四角くはしない)、隣が縮む(ばねの動き)。どれを押したか手応えで分かるように */
-.adjust-row button {
+.adjust-row:not(.beer) button {
   flex: 1 1 0;
   min-width: 0;
   min-height: 48px;
@@ -94,27 +149,21 @@ body.ringing {
     border-radius var(--motion-spatial-fast),
     box-shadow var(--motion-effects-fast);
 }
-.adjust-row button:first-child {
+.adjust-row:not(.beer) button:first-child {
   border-radius: 24px var(--shape-small) var(--shape-small) 24px;
 }
-.adjust-row button:last-child {
+.adjust-row:not(.beer) button:last-child {
   border-radius: var(--shape-small) 24px 24px var(--shape-small);
 }
-.adjust-row button:active:not(:disabled) {
+.adjust-row:not(.beer) button:active:not(:disabled) {
   flex-grow: 1.45;
   border-radius: var(--shape-extra-large);
 }
-.adjust-row button:disabled {
+.adjust-row:not(.beer) button:disabled {
   opacity: 0.4;
   cursor: default;
 }
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-}
-.icon-btn {
+.controls:not(.beer) .icon-btn {
   border: none;
   cursor: pointer;
   border-radius: var(--shape-full);
@@ -126,49 +175,26 @@ body.ringing {
     box-shadow var(--motion-effects-fast),
     opacity var(--motion-effects-fast);
 }
-.icon-btn:focus-visible,
-.adjust-row button:focus-visible {
+.controls:not(.beer) .icon-btn:focus-visible,
+.adjust-row:not(.beer) button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
-.icon-btn:disabled {
+.controls:not(.beer) .icon-btn:disabled {
   opacity: 0.35;
   cursor: default;
 }
-.icon-btn.primary {
+.controls:not(.beer) .icon-btn.primary {
   width: 96px;
   height: 96px;
   background: var(--primary);
   color: var(--on-primary);
 }
-.icon-btn.primary .glyph {
-  font-size: var(--type-headline-medium);
-  color: var(--on-primary);
-  line-height: 1;
-}
-#playIcon {
-  margin-left: 3px;
-}
-.icon-btn.secondary .glyph {
-  font-size: var(--type-body-large);
-  color: var(--on-secondary-container);
-  line-height: 1;
-}
-.icon-btn.secondary {
+.controls:not(.beer) .icon-btn.secondary {
   width: 56px;
   height: 56px;
   background: var(--secondary-container);
   color: var(--on-secondary-container);
-}
-.icon-btn .ico {
-  width: 22px;
-  height: 22px;
-  color: var(--on-secondary-container);
-}
-.icon-btn.primary .ico {
-  width: 34px;
-  height: 34px;
-  color: var(--on-primary);
 }
 /* 動きを減らす設定では、点滅の代わりに知らせの色のままにする(時間切れが分かるように) */
 @media (prefers-reduced-motion: reduce) {

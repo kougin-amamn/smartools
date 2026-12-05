@@ -18,8 +18,15 @@
     <meta property="og:image" content="../../og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="./app-icon-kitchen-timer.svg" />
+    <!-- Beer CSS の試し(2026-12-06)。サイトの色を勝たせるため site.css より前に置く(common/beer.js) -->
+    <link
+      rel="stylesheet"
+      id="beerCss"
+      href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.scoped.min.css"
+    />
     <link rel="stylesheet" href="../../common/site.css" />
     <link rel="stylesheet" href="../../common/tool.css" />
+    <link rel="stylesheet" href="../../common/beer.css" />
     <link rel="stylesheet" href="./kitchen-timer.css" />
     <script type="application/ld+json">
       {
@@ -63,76 +70,36 @@
           </div>
         </div>
 
-        <div class="adjust-row" id="adjustRow" role="group" aria-label="時間の調整">
-          <button data-adjust="-60">−1分</button>
-          <button data-adjust="-10">−10秒</button>
-          <button data-adjust="10">+10秒</button>
-          <button data-adjust="60">+1分</button>
-        </div>
+        <nav
+          class="adjust-row group connected no-margin"
+          id="adjustRow"
+          role="group"
+          aria-label="時間の調整"
+        >
+          <button class="fill large left-round" data-adjust="-60">−1分</button>
+          <button class="fill large no-round" data-adjust="-10">−10秒</button>
+          <button class="fill large no-round" data-adjust="10">+10秒</button>
+          <button class="fill large right-round" data-adjust="60">+1分</button>
+        </nav>
 
-        <div class="controls">
-          <button class="icon-btn secondary" id="resetBtn" aria-label="リセット">
-            <svg
-              class="ico"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
-            </svg>
+        <div class="controls no-margin" data-beer>
+          <button class="icon-btn secondary circle extra fill" id="resetBtn" aria-label="リセット">
+            <i class="icon icon-reset" aria-hidden="true"></i>
           </button>
 
-          <button class="icon-btn primary" id="startPauseBtn" aria-label="開始">
-            <svg
-              class="ico"
-              id="playIcon"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M7 4.5v15l12-7.5z" />
-            </svg>
-            <svg
-              class="ico"
-              id="pauseIcon"
-              style="display: none"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="6" y="5" width="4" height="14" rx="1" />
-              <rect x="14" y="5" width="4" height="14" rx="1" />
-            </svg>
+          <button class="icon-btn primary circle extra" id="startPauseBtn" aria-label="開始">
+            <i class="icon icon-play" id="playIcon" aria-hidden="true"></i>
+            <i class="icon icon-pause" id="pauseIcon" style="display: none" aria-hidden="true"></i>
           </button>
 
           <button
-            class="icon-btn secondary"
+            class="icon-btn secondary circle extra fill"
             id="stopBtn"
             data-log="アラーム停止"
             aria-label="停止"
             disabled
           >
-            <svg
-              class="ico"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="6" y="6" width="12" height="12" rx="2" />
-            </svg>
+            <i class="icon icon-stop" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -148,6 +115,7 @@
           '<p style="margin:16px;padding:12px 14px;border-radius:12px;background:#fdecec;color:#c93a3a;font:14px/1.6 sans-serif">共通ファイル(common/)を読み込めませんでした。https で配信したページ(または http://127.0.0.1 のローカルサーバー)で開いてください。</p>',
         );
     </script>
+    <script src="../../common/beer.js"></script>
     <script src="./kitchen-timer-core.js"></script>
     <script src="./kitchen-timer.js"></script>
   </body>
