@@ -298,7 +298,7 @@
       b.dataset.id = t.id;
       b.setAttribute('aria-pressed', String(t.id === now));
       chip.className = 'color-chip';
-      chip.style.background = 'linear-gradient(135deg,' + t.main + ' 50%,' + t.sub + ' 50%)';
+      chip.style.background = t.main; /* 色見本は主の色の1色だけ */
       no.className = 'color-no';
       no.textContent = t.no;
       name.textContent = t.name; /* 名前だけの文にして、英語などの画面では lang の text で訳す */
