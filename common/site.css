@@ -254,6 +254,12 @@ svg[fill='none'] {
   height: 22px;
   border-radius: 50%;
 }
+.color-no {
+  flex: none;
+  min-width: 1.4em;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
 .color-msg {
   margin: 0;
   color: var(--sub);

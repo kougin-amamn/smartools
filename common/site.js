@@ -201,6 +201,45 @@
   }
   var color = savedColor();
   applyColor(color);
+  /* 前の一覧(2026-12-06 より前)で選んだ色は、Beer CSS の色の一覧で同じ名前の色に置き換える。無い色は標準に戻す */
+  var THEMES_VERSION = 2;
+  if (color && color.version !== THEMES_VERSION) {
+    loadThemes().then(
+      function (list) {
+        var same = list.filter(function (t) {
+          return t.id === color.id;
+        })[0];
+        if (same) {
+          color = {
+            id: same.id,
+            name: same.name,
+            main: same.main,
+            sub: same.sub,
+            version: THEMES_VERSION,
+          };
+          applyColor(color);
+          try {
+            localStorage.setItem(COLOR_KEY, JSON.stringify(color));
+          } catch (e) {
+            log.warn('カラーテーマの保存に失敗しました(このページだけ切り替えます)', e);
+          }
+          log('前のカラーテーマを新しい一覧の「' + same.name + '」に置き換えました');
+        } else {
+          color = null;
+          applyColor(null);
+          try {
+            localStorage.removeItem(COLOR_KEY);
+          } catch (e) {
+            log.warn('カラーテーマの保存を消せませんでした', e);
+          }
+          log('前のカラーテーマは新しい一覧に無いため、標準に戻しました');
+        }
+      },
+      function (e) {
+        log.warn('カラーテーマの一覧の読み込みに失敗しました', e);
+      },
+    );
+  }
   /* 別のタブや埋め込んだページも、選び直した色にそろえる */
   window.addEventListener('storage', function (e) {
     if (e.key !== COLOR_KEY) return;
@@ -232,7 +271,7 @@
   }
   function choose(t) {
     log('「カラーテーマ」の「' + t.name + '」ボタンを押下しました');
-    color = { id: t.id, name: t.name, main: t.main, sub: t.sub };
+    color = { id: t.id, name: t.name, main: t.main, sub: t.sub, version: THEMES_VERSION };
     applyColor(color);
     try {
       if (t.id === STANDARD) localStorage.removeItem(COLOR_KEY);
@@ -252,6 +291,7 @@
     list.forEach(function (t) {
       var b = document.createElement('button'),
         chip = document.createElement('span'),
+        no = document.createElement('span'),
         name = document.createElement('span');
       b.className = 'color-item';
       b.type = 'button';
@@ -259,8 +299,10 @@
       b.setAttribute('aria-pressed', String(t.id === now));
       chip.className = 'color-chip';
       chip.style.background = 'linear-gradient(135deg,' + t.main + ' 50%,' + t.sub + ' 50%)';
-      name.textContent = t.no + ' ' + t.name;
-      b.append(chip, name);
+      no.className = 'color-no';
+      no.textContent = t.no;
+      name.textContent = t.name; /* 名前だけの文にして、英語などの画面では lang の text で訳す */
+      b.append(chip, no, name);
       b.onclick = function () {
         choose(t);
       };

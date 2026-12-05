@@ -56,7 +56,7 @@ log('カメラを開始しました(背面 / ' + ToolKit.media.size(stream.getVi
 ## site.js がすること
 
 - **テーマ:** 開いた時だけ時刻で決める(18時〜6時はダーク)。ヘッダのボタンでライト⇄ダークを切り替える(保存しない)。`data-theme` を必ず書く。
-- **カラーテーマ:** 一覧は `themes.json`(`id`・`no`・`name`・`main`・`sub`。`standard` が標準の配色)。選んだ物は `localStorage['site-color']` に保存し、同じアドレスの全ページで共有する。`--accent`・`--func`・`--fn-bg`(と `-fg`)だけを上書きする。
+- **カラーテーマ:** 一覧は `themes.json`(`id`・`no`・`name`・`main`・`sub`。`standard` が標準の配色、ほかは Beer CSS の名前の色 19 色。決め方は [design/color-theme.md](./design/color-theme.md))。選んだ物は `localStorage['site-color']` に保存し、同じアドレスの全ページで共有する。`site.js` の `tokens()` が 2 つの色から M3 の役割の色を作って上書きする。
 - **環境情報:** `Env.rows()` の12行(OS・ブラウザ・画面(縦×横)・画面の倍率・表示領域(縦×横)・向き・https・通信・言語・タイムゾーン・振動・保存領域)を出す。テーマの行は無い。開くたびに読み直す。起動時の環境のログは出さない。
 - **デバッグ画面:** ボタンを押した時に eruda を読み、それまでの履歴を出し直す。
 - **埋め込み表示**(`?embed=1`): ヘッダを隠し、テーマは親に合わせる(今は使うページが無い)。

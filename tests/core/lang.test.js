@@ -32,7 +32,7 @@ for (const f of files) {
       a.ok(typeof v === 'string' && v.trim(), `${f} の ${k} が空でない`);
     });
   /* 共通の文(text)は、共通の部品の中にある */
-  const commonSource = ['env.js', 'device.js']
+  const commonSource = ['env.js', 'device.js', 'themes.json']
     .map((n) => fs.readFileSync(path.join(__dirname, '../../common', n), 'utf8'))
     .join('\n');
   Object.keys(lang.text || {}).forEach((japanese) =>
