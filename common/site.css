@@ -110,6 +110,11 @@
 [hidden] {
   display: none !important;
 }
+/* 線の絵(fill="none" の SVG)を塗りつぶさせない。部品集(Beer CSS の全体版など)は svg { fill: currentcolor } を持ち、
+   CSS は SVG の属性より強いため、属性の fill="none" が負けて黒い丸になる(2026-12-06) */
+svg[fill='none'] {
+  fill: none;
+}
 .site-bar {
   display: flex;
   align-items: center;
