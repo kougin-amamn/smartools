@@ -10,6 +10,7 @@ description: "サイト全体に関わる決定を日付順に。今の決まり
 
 ## 2026-12-06
 
+- 差し色を使っていなかったツールのうち、入れやすい5つ(電卓・キッチンタイマー・方位磁石・水平器・騒音計)に試しで入れた([design/color-theme.md](./design/color-theme.md))。
 - カラーテーマに差し色(第三の色)を足した。主の色ごとに Beer CSS の色から1色を組み合わせる([design/color-theme.md](./design/color-theme.md))。
 - Beer CSS の部品を押した時は、サイト共通の波紋だけにした(Beer の wave と角を四角くする動きは止める)([design/beercss.md](./design/beercss.md))。
 - カラーテーマを Beer CSS の名前の色 19 色(赤〜灰)と標準に置き換えた。前に選んだ色は同じ名前があれば引き継ぐ([design/color-theme.md](./design/color-theme.md))。

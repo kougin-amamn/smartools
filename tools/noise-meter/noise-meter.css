@@ -1,8 +1,6 @@
+/* 目盛りの中ほどの色は差し色(第三の色)。主の色 → 差し色 → 注意の色(2026-12-06 の試し) */
 :root {
-  --mid: #8086c9;
-}
-:root[data-theme='dark'] {
-  --mid: #9aa0dd;
+  --mid: var(--tertiary);
 }
 .content {
   justify-content: center;

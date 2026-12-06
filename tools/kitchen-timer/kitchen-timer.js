@@ -80,6 +80,7 @@ function onTap(c, sel, h) {
     const resumed = mode === 'paused';
 
     mode = 'running';
+    document.body.dataset.mode = mode;
     endAt = Date.now() + remaining * 1000;
     stateText.textContent = '実行中';
     playIcon.style.display = 'none';
@@ -97,6 +98,7 @@ function onTap(c, sel, h) {
     if (mode !== 'running') return;
     cancelAnimationFrame(rafId);
     mode = 'paused';
+    document.body.dataset.mode = mode;
     stateText.textContent = '一時停止';
     playIcon.style.display = '';
     pauseIcon.style.display = 'none';
@@ -109,6 +111,7 @@ function onTap(c, sel, h) {
     cancelAnimationFrame(rafId);
     stopRinging();
     mode = 'idle';
+    document.body.dataset.mode = mode;
     totalSeconds = DEFAULT_SECONDS;
     remaining = DEFAULT_SECONDS;
     stateText.textContent = 'セット中';
@@ -139,6 +142,7 @@ function onTap(c, sel, h) {
 
   function startRinging() {
     mode = 'ringing';
+    document.body.dataset.mode = mode;
     remaining = 0;
     updateDisplay();
     stateText.textContent = '時間です';

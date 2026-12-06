@@ -155,6 +155,11 @@
   background: var(--primary);
   color: var(--on-primary);
 }
+/* 「=」は答えを出すボタンなので差し色(第三の色。2026-12-06 の試し) */
+.pad .op.equals {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
 .pad .icon {
   width: 20px;
   height: 20px;

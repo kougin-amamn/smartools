@@ -3,6 +3,10 @@
   --progress: var(--primary);
   --alert: var(--primary-container);
 }
+/* 動いている間は、輪を差し色(第三の色)にして「進んでいる」ことを見せる(2026-12-06 の試し) */
+body[data-mode='running'] {
+  --progress: var(--tertiary);
+}
 body {
   transition: background-color 0.3s ease;
 }
