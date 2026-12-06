@@ -187,9 +187,9 @@
     }
     colorStyle.textContent =
       ':root{' +
-      tokens(c.main, c.sub, '#ffffff', '#1d1b20') +
+      tokens(c.main, c.accent || c.sub, '#ffffff', '#1d1b20') +
       '}:root[data-theme="dark"]{' +
-      tokens(c.sub, c.main, '#141218', '#e6e0e9') +
+      tokens(c.sub, c.accentDark || c.main, '#141218', '#e6e0e9') +
       '}';
   }
   function savedColor() {
@@ -201,8 +201,8 @@
   }
   var color = savedColor();
   applyColor(color);
-  /* 前の一覧(2026-12-06 より前)で選んだ色は、Beer CSS の色の一覧で同じ名前の色に置き換える。無い色は標準に戻す */
-  var THEMES_VERSION = 2;
+  /* 前の版で保存した色(14 色の一覧・差し色の無い版)は、今の一覧の同じ名前の色に置き換える。無い色は標準に戻す */
+  var THEMES_VERSION = 3; /* 3: 差し色(accent・accentDark)を足した(2026-12-06) */
   if (color && color.version !== THEMES_VERSION) {
     loadThemes().then(
       function (list) {
@@ -215,6 +215,8 @@
             name: same.name,
             main: same.main,
             sub: same.sub,
+            accent: same.accent,
+            accentDark: same.accentDark,
             version: THEMES_VERSION,
           };
           applyColor(color);
@@ -271,7 +273,15 @@
   }
   function choose(t) {
     log('「カラーテーマ」の「' + t.name + '」ボタンを押下しました');
-    color = { id: t.id, name: t.name, main: t.main, sub: t.sub, version: THEMES_VERSION };
+    color = {
+      id: t.id,
+      name: t.name,
+      main: t.main,
+      sub: t.sub,
+      accent: t.accent,
+      accentDark: t.accentDark,
+      version: THEMES_VERSION,
+    };
     applyColor(color);
     try {
       if (t.id === STANDARD) localStorage.removeItem(COLOR_KEY);

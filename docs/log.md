@@ -10,6 +10,7 @@ description: "サイト全体に関わる決定を日付順に。今の決まり
 
 ## 2026-12-06
 
+- カラーテーマに差し色(第三の色)を足した。主の色ごとに Beer CSS の色から1色を組み合わせる([design/color-theme.md](./design/color-theme.md))。
 - Beer CSS の部品を押した時は、サイト共通の波紋だけにした(Beer の wave と角を四角くする動きは止める)([design/beercss.md](./design/beercss.md))。
 - カラーテーマを Beer CSS の名前の色 19 色(赤〜灰)と標準に置き換えた。前に選んだ色は同じ名前があれば引き継ぐ([design/color-theme.md](./design/color-theme.md))。
 - Beer CSS を取り入れる方針にした。共通を Beer に合わせて直し、各ツールの CSS は消していく(最後は全体版をサイト全体で読む)。
